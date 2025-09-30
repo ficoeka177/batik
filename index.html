@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Batik Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f3e9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #8b4513, #a0522d);
+            color: #fff;
+            padding: 20px 0;
+            border-bottom: 5px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d4af37;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: #a0522d;
+            padding: 10px 0;
+            border-bottom: 3px solid #8b4513;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: all 0.3s;
+            display: block;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #8b4513;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            display: flex;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        .sidebar {
+            flex: 1;
+            background-color: #e8d5c4;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 5px solid #8b4513;
+        }
+
+        .sidebar h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sidebar li:hover {
+            color: #8b4513;
+            transform: translateX(5px);
+        }
+
+        .sidebar li::before {
+            content: "•";
+            color: #8b4513;
+            position: absolute;
+            left: 0;
+        }
+
+        .content {
+            flex: 3;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .content h2 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #8b4513;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f3e9;
+        }
+
+        tr:hover {
+            background-color: #e8d5c4;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #8b4513, #a0522d);
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 5px solid #d4af37;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .footer-info {
+            text-align: right;
+        }
+
+        /* Gallery Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #a0522d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-content, .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+            }
+            
+            nav li {
+                margin: 5px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="products/foto logo.jpg" width="50" style="border-radius: 70%;">
+
+                </div>
+                <div class="header-info">                                                           
+                    <h1>Warisan Budaya Indonesia</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="home-content">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="jenis-batik-content">Jenis Batik</a></li>
+                <li><a href="#" class="nav-link" data-target="sejarah-content">Sejarah</a></li>
+                <li><a href="#" class="nav-link" data-target="galeri-content">Galeri</a></li>
+                <li><a href="#" class="nav-link" data-target="kontak-content">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Jenis Batik</h3>
+                <ul>
+                    <li>Batik Pekalongan</li>
+                    <li>Batik Solo</li>
+                    <li>Batik Yogyakarta</li>
+                    <li>Batik Cirebon</li>
+                    <li>Batik Madura</li>
+                    <li>Batik Bali</li>
+                </ul>
+                
+                <h3>Motif Populer</h3>
+                <ul>
+                    <li>Parang</li>
+                    <li>Kawung</li>
+                    <li>Mega Mendung</li>
+                    <li>Truntum</li>
+                    <li>Sido Asih</li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <!-- Home Content -->
+                <section id="home-content" class="content-section active">
+                    <h2>Selamat Datang di Batik Nusantara</h2>
+                    <p>Batik adalah warisan budaya Indonesia yang telah diakui UNESCO sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi. Kesenian batik telah ada sejak zaman kerajaan Majapahit dan terus berkembang hingga sekarang.</p>
+                    
+                    <p>Setiap daerah di Indonesia memiliki ciri khas motif dan warna batik yang berbeda, mencerminkan kekayaan budaya nusantara. Proses pembuatan batik tradisional memerlukan ketelitian dan kesabaran yang tinggi, mulai dari pembuatan pola hingga pewarnaan.</p>
+                    
+                    <h2>Koleksi Batik Terbaru</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Artikel</th>
+                                <th>Baku Tama</th>
+                                <th>About</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Batik Parang Rusak</td>
+                                <td>Batik Klasik</td>
+                                <td>Yogyakarta</td>
+                                <td>Motif dengan filosofi perjuangan</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Mega Mendung</td>
+                                <td>Batik Pesisir</td>
+                                <td>Cirebon</td>
+                                <td>Motif awan dengan warna cerah</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Kawung</td>
+                                <td>Batik Keraton</td>
+                                <td>Solo</td>
+                                <td>Motif geometris berbentuk bulatan</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Tujuh Rupa</td>
+                                <td>Batik Pesisir</td>
+                                <td>Pekalongan</td>
+                                <td>Motif flora dan fauna yang beragam</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Sidomukti</td>
+                                <td>Batik Keraton</td>
+                                <td>Yogyakarta</td>
+                                <td>Motif dengan harapan kemakmuran</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Jenis Batik Content -->
+                <section id="jenis-batik-content" class="content-section">
+                    <h2>Jenis-Jenis Batik Indonesia</h2>
+                    <p>Indonesia memiliki beragam jenis batik yang berasal dari berbagai daerah. Setiap jenis batik memiliki ciri khas dan keunikan tersendiri.</p>
+                    
+                    <h3>Batik Pekalongan</h3>
+                    <p>Batik Pekalongan dikenal dengan motifnya yang cerah dan beragam, seringkali menggambarkan flora dan fauna. Batik ini dipengaruhi oleh budaya Tionghoa dan Belanda.</p>
+                    
+                    <h3>Batik Solo</h3>
+                    <p>Batik Solo memiliki warna dasar coklat soga dan motif tradisional seperti parang, kawung, dan sidomukti. Batik Solo dikenal dengan kualitasnya yang tinggi.</p>
+                    
+                    <h3>Batik Yogyakarta</h3>
+                    <p>Batik Yogyakarta memiliki warna dasar putih, hitam, dan coklat dengan motif geometris yang khas. Motifnya sering kali memiliki makna filosofis yang dalam.</p>
+                    
+                    <h3>Batik Cirebon</h3>
+                    <p>Batik Cirebon terkenal dengan motif mega mendung yang menggambarkan awan hujan. Batik ini memiliki pengaruh kuat dari budaya Tionghoa.</p>
+                </section>
+
+                <!-- Sejarah Content -->
+                <section id="sejarah-content" class="content-section">
+                    <h2>Sejarah Batik Indonesia</h2>
+                    <p>Batik adalah seni lukis menggunakan lilin panas dan canting di atas kain yang telah ada di Indonesia sejak abad ke-17. Kata "batik" sendiri berasal dari bahasa Jawa "amba" (menulis) dan "titik".</p>
+                    
+                    <p>Awalnya, batik hanya dibuat terbatas untuk kalangan keraton dan bangsawan. Namun, seiring waktu, batik menyebar ke seluruh masyarakat dan menjadi pakaian sehari-hari.</p>
+                    
+                    <p>Pada 2 Oktober 2009, UNESCO menetapkan batik Indonesia sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi. Sejak itu, tanggal 2 Oktober diperingati sebagai Hari Batik Nasional.</p>
+                    
+                    <h3>Perkembangan Batik Modern</h3>
+                    <p>Di era modern, batik tidak hanya diaplikasikan pada kain tradisional, tetapi juga pada berbagai produk fashion dan dekorasi. Desainer muda Indonesia terus berinovasi dengan motif batik kontemporer tanpa meninggalkan nilai-nilai tradisional.</p>
+                </section>
+
+                <!-- Galeri Content -->
+                <section id="galeri-content" class="content-section">
+                    <h2>Galeri Batik</h2>
+                    <p>Berikut adalah koleksi gambar batik dari berbagai daerah di Indonesia:</p>
+                    
+                    <div class="gallery">
+                        <div class="gallery-item">
+                            <img src="products/fotomodel.jpeg" alt="Batik Pekalongan">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="products/foto model 3.jpg" alt="Batik Solo">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="products/foto model4.jpg" alt="Batik Yogyakarta">
+                        </div>
+                        
+                    </div>
+                </section>
+
+                <!-- Kontak Content -->
+                <section id="kontak-content" class="content-section">
+                    <h2>Hubungi Kami</h2>
+                    <p>Jika Anda memiliki pertanyaan tentang batik atau ingin memesan produk batik, silakan hubungi kami melalui form di bawah ini:</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" placeholder="Masukkan nama lengkap">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Masukkan alamat email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" placeholder="Masukkan subjek pesan">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" placeholder="Tulis pesan Anda di sini"></textarea>
+                        </div>
+                        
+                        <button class="btn">Kirim Pesan</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Batik Nusantara
+                </div>
+                <div class="footer-info">
+                    <p>Melestarikan Warisan Budaya Indonesia</p>
+                    <p>Jalan Ikan Piranha Atas 65142</p>
+                    <p>Telp.(0341)478195,Fax(0341)477087,</p>
+                       <P> E-mail : info@smkn5malang.sch.id</P>
+                         http://www.smkn5malang.sch.id Malang 65142</p>
+                    <p>© 2025 - All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas active dari semua link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Tambahkan kelas active ke link yang diklik
+                    this.classList.add('active');
+                    
+                    // Sembunyikan semua konten
+                    const contentSections = document.querySelectorAll('.content-section');
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Tampilkan konten yang sesuai
+                    const targetId = this.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
